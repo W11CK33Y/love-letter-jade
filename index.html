@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="A beautiful love letter celebrating 13 years together with Jade Wicks" />
+<meta name="author" content="Jack" />
+<title>For Jade Wicks ❤️ - 13 Years of Love</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💚</text></svg>" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;700&family=Dancing+Script:wght@400;600&display=swap');
+
+/* --- CSS VARIABLES --- */
+:root {
+  --primary-gold: #ffd700;
+  --primary-green: #004d3b;
+  --secondary-green: #007f5f;
+  --light-gold: #ffe066;
+  --cream: #fff8dc;
+  --white-alpha: rgba(255,255,255,0.1);
+  --gold-alpha: rgba(255,215,0,0.7);
+  --shadow-gold: 0 0 20px var(--primary-gold);
+  --glow-text: 0 0 10px var(--primary-gold), 0 0 20px var(--light-gold);
+  --glow-bright: 0 0 30px #fff, 0 0 50px var(--primary-gold);
+}
+
+/* --- GLOBAL STYLES --- */
+* {
+  box-sizing: border-box;
+}
+
+/* --- BODY --- */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  color: var(--primary-gold);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  position: relative;
+  opacity: 0;
+  transition: opacity 2s ease-in;
+  line-height: 1.6;
+}
+
+body.loaded { 
+  opacity: 1; 
+}
+
+/* --- LOADING SPINNER --- */
+.loading-spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.loading-spinner.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--white-alpha);
+  border-top: 3px solid var(--primary-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- HEADER --- */
+header { 
+  height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative; 
+  padding: 0 1rem; 
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(255,215,0,0.1) 0%, transparent 70%);
+}
+
+h1 { 
+  font-family: 'Great Vibes', cursive; 
+  font-size: clamp(2.5em, 8vw, 4.5em);
+  margin: 0; 
+  animation: glow 2s ease-in-out infinite alternate; 
+  z-index: 2; 
+  position: relative;
+  text-shadow: var(--glow-text);
+  font-weight: 400;
+}
+
+h2 { 
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.2em, 4vw, 1.8em);
+  margin-top: 20px; 
+  color: var(--light-gold); 
+  opacity: 0; 
+  animation: fadeIn 3s ease-in forwards 2s; 
+  z-index: 2; 
+  position: relative;
+  font-weight: 600;
+  max-width: 800px;
+}
+
+/* Section headings */
+section h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.8em, 5vw, 2.5em);
+  margin: 60px 0 30px;
+  font-weight: 700;
+  opacity: 1;
+  animation: none;
+  text-shadow: var(--glow-text);
+}
+
+@keyframes glow { 
+  from { text-shadow: var(--glow-text); } 
+  to { text-shadow: var(--glow-bright); } 
+}
+
+@keyframes fadeIn { 
+  to { opacity: 1; } 
+}
+
+/* --- SCROLL INDICATOR --- */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  color: var(--primary-gold);
+  font-size: 2em;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 2s ease-in forwards 4s, bounce 2s infinite 4s;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* --- HEADER PARTICLES --- */
+.header-particle { 
+  position: absolute; 
+  width: 6px; 
+  height: 6px; 
+  background: var(--primary-gold); 
+  border-radius: 50%; 
+  opacity: 0.8; 
+  pointer-events: none; 
+  animation: floatUpHeader 5s linear infinite; 
+}
+
+@keyframes floatUpHeader { 
+  0% { transform: translate(0,0) scale(1); opacity: 0.8; }
+  50% { transform: translate(20px,-50px) scale(1.5); opacity: 0.3; }
+  100% { transform: translate(0,-100px) scale(0.5); opacity: 0; } 
+}
+
+/* --- SLIDESHOWS --- */
+.slideshow-container { 
+  position: relative; 
+  width: 100%; 
+  max-width: 700px; 
+  margin: 60px auto; 
+  overflow: hidden; 
+  border-radius: 20px; 
+  box-shadow: var(--shadow-gold); 
+  border: 4px solid var(--primary-gold);
+  background: var(--white-alpha);
+}
+
+.slide { 
+  display: none; 
+  width: 100%; 
+  height: 400px; 
+  object-fit: cover; 
+  border-radius: 20px; 
+  transition: transform 0.5s ease, box-shadow 0.5s ease; 
+  cursor: pointer;
+}
+
+.slide.active {
+  display: block;
+}
+
+.fade { 
+  animation: fadeSlide 2s ease-in-out; 
+}
+
+@keyframes fadeSlide { 
+  from { opacity: 0.4; } 
+  to { opacity: 1; } 
+}
+
+/* Hover zoom for kids slideshow */
+#kids-slideshow .slide:hover { 
+  transform: scale(1.05); 
+  box-shadow: var(--shadow-gold); 
+}
+
+/* Slideshow controls */
+.slideshow-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.slide-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.slide-dot.active {
+  background: var(--primary-gold);
+}
+
+.slideshow-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.slideshow-container:hover .slideshow-nav {
+  opacity: 1;
+}
+
+.slideshow-nav:hover {
+  background: var(--primary-gold);
+  color: var(--primary-green);
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+/* Image placeholder */
+.slide-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white-alpha);
+  color: var(--cream);
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+@media (hover: none) { 
+  #kids-slideshow .slide:hover { transform: none; } 
+  .slideshow-nav { opacity: 1; }
+}
+
+/* --- TIMELINE --- */
+.timeline-container { 
+  position: relative; 
+  margin: 80px auto 60px; 
+  max-width: 900px; 
+  padding: 0 20px; 
+  z-index: 10;
+}
+
+.timeline { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  position: relative; 
+}
+
+.timeline::before { 
+  content: ''; 
+  position: absolute; 
+  top: 0; 
+  left: 50%; 
+  transform: translateX(-50%);
+  width: 3px; 
+  height: 100%; 
+  background: var(--primary-gold); 
+  border-radius: 5px; 
+}
+
+.timeline-item { 
+  background: var(--white-alpha); 
+  border: 2px solid var(--primary-gold); 
+  border-radius: 15px; 
+  padding: 25px; 
+  margin: 30px 0; 
+  width: 80%; 
+  max-width: 400px;
+  text-align: left; 
+  color: var(--cream); 
+  box-shadow: var(--shadow-gold); 
+  position: relative; 
+  opacity: 0; 
+  transform: translateY(30px); 
+  transition: all 0.8s ease;
+  backdrop-filter: blur(10px);
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.timeline-item.visible { 
+  opacity: 1; 
+  transform: translateY(0); 
+  animation: glowText 3s ease-in-out infinite alternate; 
+}
+
+@keyframes glowText { 
+  from { text-shadow: var(--glow-text); } 
+  to { text-shadow: var(--glow-bright); } 
+}
+
+.timeline-item:hover { 
+  transform: translateY(-8px) scale(1.02); 
+  box-shadow: 0 0 30px var(--light-gold); 
+}
+
+.timeline-item::before { 
+  content: '💛'; 
+  position: absolute; 
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  font-size: 1.8em; 
+  background: var(--primary-green);
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-gold);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Alternating timeline layout for larger screens */
+@media (min-width: 768px) {
+  .timeline::before { 
+    left: 50%; 
+    transform: translateX(-50%);
+  }
+  
+  .timeline-item:nth-child(odd) {
+    align-self: flex-end;
+    text-align: right;
+  }
+  
+  .timeline-item:nth-child(even) {
+    align-self: flex-start;
+    text-align: left;
+  }
+  
+  .timeline-item {
+    width: 45%;
+  }
+}
+
+/* --- TIMELINE SPARKLES --- */
+.sparkle { 
+  position: absolute; 
+  width: 8px; 
+  height: 8px; 
+  background: var(--primary-gold); 
+  border-radius: 50%; 
+  opacity: 0.9; 
+  pointer-events: none; 
+  animation: sparkleAnim 4s linear infinite; 
+}
+
+@keyframes sparkleAnim { 
+  0% { transform: translate(0,0) scale(1); opacity: 0.9; }
+  50% { transform: translate(30px,-40px) scale(1.8); opacity: 0.4; }
+  100% { transform: translate(0,-80px) scale(0.3); opacity: 0; } 
+}
+
+/* --- FOOTER --- */
+footer { 
+  padding: 40px 20px; 
+  font-size: 1.3em; 
+  color: var(--cream); 
+  background: linear-gradient(135deg, var(--secondary-green), var(--primary-green)); 
+  margin-top: 60px;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  text-shadow: var(--glow-text);
+}
+
+/* --- FLOATING HEARTS --- */
+.heart { 
+  position: fixed; 
+  bottom: -10px; 
+  color: var(--gold-alpha); 
+  font-size: 20px; 
+  animation: floatUp 8s linear infinite; 
+  pointer-events: none; 
+  z-index: 1;
+}
+
+@keyframes floatUp { 
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(-55vh) scale(1.3) rotate(180deg); opacity: 0.7; }
+  100% { transform: translateY(-110vh) scale(1.8) rotate(360deg); opacity: 0; } 
+}
+
+/* --- WEDDING SECTION --- */
+.wedding-section {
+  background: radial-gradient(circle at center, rgba(255,215,0,0.15) 0%, transparent 70%);
+  padding: 60px 20px;
+  margin: 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.wedding-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wedding-image {
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid var(--primary-gold);
+  box-shadow: var(--shadow-gold);
+  margin: 30px auto;
+  display: block;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.wedding-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px var(--primary-gold);
+}
+
+.wedding-image-placeholder {
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  background: var(--white-alpha);
+  border: 4px solid var(--primary-gold);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+  color: var(--cream);
+  font-size: 1.5em;
+  font-style: italic;
+  text-align: center;
+  box-shadow: var(--shadow-gold);
+}
+
+.wedding-date {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.8em, 5vw, 2.8em);
+  color: var(--primary-gold);
+  margin: 30px 0;
+  text-shadow: var(--glow-text);
+  font-weight: 600;
+}
+
+.wedding-text {
+  font-size: 1.2em;
+  color: var(--cream);
+  line-height: 1.8;
+  margin: 20px 0;
+  font-style: italic;
+  text-shadow: 0 0 5px rgba(255,215,0,0.3);
+}
+
+.wedding-rings {
+  position: absolute;
+  font-size: 3em;
+  opacity: 0.2;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wedding-rings:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.wedding-rings:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+.wedding-rings:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@media (max-width: 768px) {
+  .wedding-image, .wedding-image-placeholder {
+    height: 300px;
+    max-width: 90%;
+  }
+  
+  .wedding-rings {
+    font-size: 2em;
+  }
+}
+
+/* --- MUSIC BUTTON --- */
+#play-music-btn { 
+  position: fixed; 
+  top: 20px; 
+  right: 20px; 
+  padding: 12px 20px; 
+  font-size: 16px; 
+  background: var(--primary-gold); 
+  color: var(--primary-green);
+  border: none; 
+  border-radius: 50px; 
+  cursor: pointer; 
+  z-index: 999; 
+  display: none;
+  font-weight: 600;
+  box-shadow: var(--shadow-gold);
+  transition: all 0.3s ease;
+}
+
+#play-music-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--primary-gold);
+}
+
+/* --- BACK TO TOP BUTTON --- */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-gold);
+  color: var(--primary-green);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px var(--primary-gold);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) { 
+  h1 { font-size: clamp(2em, 6vw, 3em); } 
+  h2 { font-size: clamp(1em, 3vw, 1.4em); } 
+  .slide { height: 280px; } 
+  .timeline-item { 
+    width: 95%; 
+    font-size: 0.95em; 
+    padding: 20px;
+    text-align: center;
+  } 
+  .timeline::before {
+    left: 20px;
+  }
+  .timeline-item::before {
+    left: -25px;
+    top: 20px;
+    transform: none;
+  }
+  .slideshow-controls {
+    bottom: 10px;
+  }
+  .slideshow-nav {
+    font-size: 18px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-container {
+    padding: 0 10px;
+  }
+  .timeline-item {
+    padding: 15px;
+    margin: 20px 0;
+  }
+  .slideshow-container {
+    margin: 40px auto;
+  }
+  section h2 {
+    margin: 40px 0 20px;
+  }
+}
+
+/* --- ACCESSIBILITY --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .scroll-indicator {
+    animation: none;
+  }
+  
+  .heart, .sparkle, .header-particle {
+    display: none;
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus,
+.slide-dot:focus {
+  outline: 2px solid var(--primary-gold);
+  outline-offset: 2px;
+}
+</style>
+</style>
+</head>
+<body>
+
+<!-- Loading Spinner -->
+<div class="loading-spinner" id="loading-spinner">
+  <div class="spinner"></div>
+</div>
+
+<!-- Music -->
+<audio id="background-music" loop>
+  <source src="romanticmusic.mp3" type="audio/mp3">
+</audio>
+<button id="play-music-btn">🎵 Play Music</button>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+<header id="header">
+  <h1>For My Love, Jade Wicks 💚</h1>
+  <h2>"You are my everything, here's to 13 years and many more magical moments together."</h2>
+  <div class="scroll-indicator" onclick="scrollToContent()">↓</div>
+</header>
+
+<section>
+  <h2>Our Beautiful Journey 💕</h2>
+  <div class="slideshow-container" id="journey-slideshow">
+    <img class="slide fade" src="1.jpg" alt="Memory 1" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Beautiful Memory #1 💕</div>'">
+    <img class="slide fade" src="2.jpg" alt="Memory 2" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Beautiful Memory #2 💕</div>'">
+    <img class="slide fade" src="3.jpg" alt="Memory 3" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Beautiful Memory #3 💕</div>'">
+    <img class="slide fade" src="4.jpg" alt="Memory 4" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Beautiful Memory #4 💕</div>'">
+    
+    <!-- Navigation arrows -->
+    <button class="slideshow-nav prev" onclick="changeSlide('journey', -1)" aria-label="Previous image">❮</button>
+    <button class="slideshow-nav next" onclick="changeSlide('journey', 1)" aria-label="Next image">❯</button>
+    
+    <!-- Dots indicator -->
+    <div class="slideshow-controls">
+      <span class="slide-dot" onclick="currentSlide('journey', 1)"></span>
+      <span class="slide-dot" onclick="currentSlide('journey', 2)"></span>
+      <span class="slide-dot" onclick="currentSlide('journey', 3)"></span>
+      <span class="slide-dot" onclick="currentSlide('journey', 4)"></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Our Wonderful Kids 💛</h2>
+  <div class="slideshow-container" id="kids-slideshow">
+    <img class="slide fade" src="lillie.jpg" alt="Lillie" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Our Beautiful Lillie 💛</div>'">
+    <img class="slide fade" src="amilia.jpg" alt="Amilia" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Our Sweet Amilia 💛</div>'">
+    <img class="slide fade" src="cody.jpg" alt="Cody" onerror="this.outerHTML='<div class=&quot;slide slide-placeholder&quot;>Our Amazing Cody 💛</div>'">
+    
+    <!-- Navigation arrows -->
+    <button class="slideshow-nav prev" onclick="changeSlide('kids', -1)" aria-label="Previous image">❮</button>
+    <button class="slideshow-nav next" onclick="changeSlide('kids', 1)" aria-label="Next image">❯</button>
+    
+    <!-- Dots indicator -->
+    <div class="slideshow-controls">
+      <span class="slide-dot" onclick="currentSlide('kids', 1)"></span>
+      <span class="slide-dot" onclick="currentSlide('kids', 2)"></span>
+      <span class="slide-dot" onclick="currentSlide('kids', 3)"></span>
+    </div>
+  </div>
+</section>
+
+<section class="wedding-section">
+  <div class="wedding-rings">💍</div>
+  <div class="wedding-rings">💍</div>
+  <div class="wedding-rings">💍</div>
+  
+  <div class="wedding-container">
+    <h2>Our Wedding Day 💍</h2>
+    <div class="wedding-date">December 4th, 2015</div>
+    <img class="wedding-image" src="wedding.jpg" alt="Our Beautiful Wedding Day" onerror="this.outerHTML='<div class=&quot;wedding-image-placeholder&quot;>Our Perfect Wedding Day 💍<br>December 4th, 2015</div>'">
+    <p class="wedding-text">
+      The day we promised forever to each other, surrounded by love, joy, and dreams of our beautiful future together. 
+      From that magical moment, every day has been a celebration of our love story.
+    </p>
+  </div>
+</section>
+
+<section class="timeline-container">
+  <h2>Our Love Story 💚</h2>
+  <div class="timeline" id="timeline">
+    <div class="timeline-item">
+      <strong>Year 1:</strong> The moment our story began — two hearts became one, and everything changed for the better.
+    </div>
+    <div class="timeline-item">
+      <strong>Year 2:</strong> Building our first home together — filled with love, dreams, and endless possibilities.
+    </div>
+    <div class="timeline-item">
+      <strong>Year 5:</strong> Adventures, love and laughter — discovering the world together, hand in hand.
+    </div>
+    <div class="timeline-item">
+      <strong>Year 8:</strong> We've grown, faced life's challenges hand in hand, and emerged stronger than ever.
+    </div>
+    <div class="timeline-item">
+      <strong>Year 10:</strong> A whole decade of love, laughter, and countless precious memories we'll treasure forever.
+    </div>
+    <div class="timeline-item">
+      <strong>Year 13:</strong> Today — celebrating everything we are, everything we've built, and all the beautiful moments still to come. 💛
+    </div>
+  </div>
+</section>
+
+<footer>
+  Forever yours, with all my love and devotion — <strong>💛 Jack</strong>
+  <br><br>
+  <em>"In a sea of people, my eyes will always search for you."</em>
+</footer>
+
+<script>
+// Enhanced JavaScript with better functionality
+
+// Loading and page initialization
+window.addEventListener('load', () => { 
+  // Hide loading spinner
+  const spinner = document.getElementById('loading-spinner');
+  spinner.classList.add('hidden');
+  
+  // Show page content
+  setTimeout(() => {
+    document.body.classList.add('loaded');
+  }, 300);
+});
+
+// Smooth scroll to content
+function scrollToContent() {
+  document.querySelector('section').scrollIntoView({ 
+    behavior: 'smooth' 
+  });
+}
+
+// Back to top functionality
+const backToTopBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 300) {
+    backToTopBtn.classList.add('visible');
+  } else {
+    backToTopBtn.classList.remove('visible');
+  }
+});
+
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Enhanced music functionality
+const music = document.getElementById('background-music');
+const playBtn = document.getElementById('play-music-btn');
+
+// Try to autoplay, show button if blocked
+music.play().catch(() => { 
+  playBtn.style.display = 'block'; 
+});
+
+playBtn.addEventListener('click', () => { 
+  if (music.paused) {
+    music.play();
+    playBtn.textContent = '🔇 Pause Music';
+  } else {
+    music.pause();
+    playBtn.textContent = '🎵 Play Music';
+  }
+});
+
+// Enhanced floating hearts with variety
+const heartEmojis = ['💛', '💚', '💕', '💖', '💗', '💘'];
+setInterval(() => {
+  const heart = document.createElement('div'); 
+  heart.classList.add('heart'); 
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + 'vw'; 
+  heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+  heart.style.animationDuration = Math.random() * 3 + 6 + 's'; 
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}, 400);
+
+// Enhanced slideshow functionality
+const slideshows = {
+  journey: {
+    currentSlide: 0,
+    slides: document.querySelectorAll('#journey-slideshow .slide'),
+    dots: document.querySelectorAll('#journey-slideshow .slide-dot')
+  },
+  kids: {
+    currentSlide: 0,
+    slides: document.querySelectorAll('#kids-slideshow .slide'),
+    dots: document.querySelectorAll('#kids-slideshow .slide-dot')
+  }
+};
+
+function showSlide(slideshow, n) {
+  const ss = slideshows[slideshow];
+  if (n >= ss.slides.length) ss.currentSlide = 0;
+  if (n < 0) ss.currentSlide = ss.slides.length - 1;
+  
+  // Hide all slides
+  ss.slides.forEach(slide => slide.classList.remove('active'));
+  ss.dots.forEach(dot => dot.classList.remove('active'));
+  
+  // Show current slide
+  if (ss.slides[ss.currentSlide]) {
+    ss.slides[ss.currentSlide].classList.add('active');
+    ss.dots[ss.currentSlide].classList.add('active');
+  }
+}
+
+function changeSlide(slideshow, direction) {
+  slideshows[slideshow].currentSlide += direction;
+  showSlide(slideshow, slideshows[slideshow].currentSlide);
+}
+
+function currentSlide(slideshow, n) {
+  slideshows[slideshow].currentSlide = n - 1;
+  showSlide(slideshow, slideshows[slideshow].currentSlide);
+}
+
+// Initialize slideshows
+Object.keys(slideshows).forEach(key => {
+  showSlide(key, 0);
+  
+  // Auto-advance slides
+  setInterval(() => {
+    slideshows[key].currentSlide++;
+    showSlide(key, slideshows[key].currentSlide);
+  }, 5000);
+});
+
+// Enhanced timeline animation with intersection observer
+const timelineItems = document.querySelectorAll('.timeline-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { 
+  threshold: 0.3,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+timelineItems.forEach(item => observer.observe(item));
+
+// Enhanced timeline sparkles
+const timeline = document.getElementById('timeline');
+setInterval(() => { 
+  if (timeline.offsetWidth > 0) { // Only create if timeline is visible
+    const sparkle = document.createElement('div'); 
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * timeline.offsetWidth + 'px'; 
+    sparkle.style.top = Math.random() * timeline.offsetHeight + 'px';
+    sparkle.style.animationDuration = (Math.random() * 2 + 3) + 's'; 
+    timeline.appendChild(sparkle); 
+    setTimeout(() => sparkle.remove(), 5000);
+  }
+}, 300);
+
+// Enhanced header particles
+const header = document.getElementById('header');
+setInterval(() => { 
+  const particle = document.createElement('div'); 
+  particle.classList.add('header-particle');
+  particle.style.left = Math.random() * header.offsetWidth + 'px'; 
+  particle.style.top = Math.random() * header.offsetHeight + 'px';
+  particle.style.animationDuration = (Math.random() * 2 + 3) + 's'; 
+  header.appendChild(particle); 
+  setTimeout(() => particle.remove(), 5000);
+}, 200);
+
+// Keyboard navigation support
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') {
+    changeSlide('journey', -1);
+    changeSlide('kids', -1);
+  } else if (e.key === 'ArrowRight') {
+    changeSlide('journey', 1);
+    changeSlide('kids', 1);
+  } else if (e.key === 'Home') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+// Performance optimization - pause animations when not visible
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    music.pause();
+  } else if (!music.paused) {
+    music.play();
+  }
+});
+</script>
+</body>
+</html>
